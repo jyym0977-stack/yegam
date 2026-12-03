@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내 겨울 클렌징, 피부 망치는 중일까? | 예감마켓</title>
+<meta property="og:title" content="내 겨울 클렌징, 피부 망치는 중일까?">
+<meta property="og:description" content="세수하고 90초, 어디가 당겨요? 감자 얼굴 누르고 5문항이면 끝">
+<style>
+@font-face{font-family:'Pretendard';src:url('https://fastly.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('https://fastly.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Medium.woff') format('woff');font-weight:500;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('https://fastly.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Bold.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('https://fastly.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/woff/Pretendard-ExtraBold.woff') format('woff');font-weight:800;font-display:swap}
+
+:root{
+  --paper:#F3EEE4; --card:#FFFFFF; --ink:#1A1816; --ink2:#5C564E; --mute:#9A9388;
+  --line:#E6DFD2; --accent:#E4572E; --accent2:#FBE7DF; --potato:#E3B97C; --potato2:#C9975A; --potato3:#B07F45;
+  --ok:#3E7C5B; --ok2:#E1EFE6;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--paper);color:var(--ink);font-family:'Pretendard',-apple-system,'Apple SD Gothic Neo',sans-serif;line-height:1.5;letter-spacing:-.01em}
+button{font-family:inherit;border:none;cursor:pointer;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:430px;margin:0 auto;min-height:100dvh;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.screen{display:none;flex:1;flex-direction:column;justify-content:flex-start;padding:22px 20px 36px;position:relative;animation:fadeUp .3s ease}
+.screen.on{display:flex}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.h1{font-weight:800;font-size:30px;line-height:1.22;letter-spacing:-.03em;word-break:keep-all}
+.h1 em{font-style:normal;color:var(--accent)}
+.h2{font-weight:800;font-size:24px;line-height:1.3;letter-spacing:-.025em;word-break:keep-all}
+.h2 em{font-style:normal;color:var(--accent)}
+.lead{font-size:15px;color:var(--ink2);line-height:1.6;word-break:keep-all}
+.lead b{color:var(--ink);font-weight:700}
+.btn{display:block;width:100%;background:var(--ink);color:#fff;border-radius:16px;padding:17px;font-size:16px;font-weight:700;text-align:center;transition:transform .12s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.accent{background:var(--accent)}
+.btn[disabled]{opacity:.3;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:11px 18px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;white-space:nowrap}
+.toast.show{opacity:1}
+.topbar{display:flex;align-items:center;justify-content:space-between;height:36px;margin-bottom:14px}
+.back{width:36px;height:36px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:18px;display:flex;align-items:center;justify-content:center}
+.tag{font-size:12px;font-weight:700;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 12px}
+
+/* 감자 */
+.pwrap{position:relative;display:block;width:100%}
+.potato{display:block;width:100%;height:auto}
+.pm{position:absolute;right:-4px;top:4px;width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:24px;animation:pop .25s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+
+/* 인트로 */
+#intro{gap:12px;padding-top:26px}
+.stage{position:relative;margin:10px -16px 6px;width:auto}
+.stage .pm{position:absolute;right:14%;top:2px;width:46px;height:46px;font-size:26px}
+.stage svg.hit{display:block;width:100%;height:auto;overflow:visible}
+.zone{fill:transparent;stroke:none;cursor:pointer;transition:fill .18s}
+.zone.all{fill:transparent}
+.zone:active{fill:rgba(228,87,46,.3)}
+.zone.sel{fill:rgba(228,87,46,.36)}
+.zone.all.sel{fill:rgba(228,87,46,.14)}
+.co{cursor:pointer}
+.co .ln{fill:none;stroke:#1A1816;stroke-width:2.4;marker-end:url(#arr)}
+.co .lb{fill:#fff;stroke:#1A1816;stroke-width:2;transition:fill .15s}
+.co .lt{font-family:'Pretendard',sans-serif;font-size:31px;font-weight:800;fill:#1A1816;text-anchor:middle;letter-spacing:-.02em;pointer-events:none}
+.co.sel .lb{fill:#1A1816}
+.co.sel .lt{fill:#fff}
+.co.sel .ln{stroke:var(--accent)}
+.zl{font-family:'Pretendard',sans-serif;font-size:13px;font-weight:800;fill:var(--ink);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:5;stroke-linejoin:round;letter-spacing:-.02em}
+.zl.dim{fill:#9A6B2F;stroke:none;opacity:.55;font-size:16px}
+.picked{min-height:20px;font-size:13.5px;font-weight:700;color:var(--accent);text-align:center}
+.none{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:15px;font-size:16px;font-weight:800;transition:border-color .15s,background .15s}
+.none.sel{border-color:var(--ok);background:var(--ok2);color:var(--ok)}
+.legend{font-size:12px;color:var(--mute);text-align:center}
+.timer{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 6px}
+.timer button{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:9px 16px 9px 12px;font-size:14px;font-weight:700;transition:background .15s,color .15s}
+.timer button .t{font-variant-numeric:tabular-nums;font-size:17px;font-weight:800;letter-spacing:.02em;min-width:52px;text-align:center}
+.timer button.run{background:var(--ink);color:#fff}
+.timer button.done{background:var(--ok2);border-color:var(--ok);color:var(--ok)}
+.timer .ring{width:22px;height:22px;border-radius:50%;background:conic-gradient(var(--accent) var(--deg,0deg),#E6DFD2 0);display:inline-block;flex:0 0 22px}
+.timer button.run .ring{background:conic-gradient(var(--accent) var(--deg,0deg),rgba(255,255,255,.25) 0)}
+.timer button.done .ring{background:var(--ok)}
+
+/* 질문 공통 (세분화 질문 + 4문항) */
+.prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:26px}
+.prog i{display:block;height:100%;background:var(--ink);width:0;transition:width .3s}
+.qn{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:8px}
+.qtext{font-weight:800;font-size:25px;line-height:1.3;letter-spacing:-.03em;white-space:pre-line;word-break:keep-all;margin-bottom:8px}
+.qsub{font-size:13.5px;color:var(--mute);margin-bottom:22px;word-break:keep-all}
+.qfig{display:flex;align-items:center;justify-content:center;padding:6px 0 18px}
+.qfig .pwrap{width:150px}
+.qfig .pm{width:40px;height:40px;font-size:21px;right:-8px;top:8px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.opt{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:15px 16px;font-size:15px;font-weight:600;text-align:left;word-break:keep-all;line-height:1.4;transition:border-color .12s,transform .12s}
+.opt i{flex:0 0 26px;width:26px;height:26px;border-radius:9px;background:var(--paper);color:var(--ink2);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;font-style:normal}
+.opt small{display:block;font-size:12px;color:var(--mute);font-weight:500;margin-top:2px}
+.opt:active{border-color:var(--ink);transform:scale(.985)}
+
+/* 부위 카드 */
+#part{gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px}
+.card .pwrap{width:120px;margin:-6px auto 6px}
+.card .pm{width:34px;height:34px;font-size:18px;right:-10px}
+.card .h2{text-align:center;margin-bottom:16px}
+.kv{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.kv .k{font-size:12px;font-weight:800;color:var(--mute);padding-top:3px;letter-spacing:.02em}
+.kv .k.hot{color:var(--accent)}
+.kv .v{font-size:14px;line-height:1.6;color:var(--ink2);word-break:keep-all}
+.kv .v b{color:var(--ink);font-weight:700}
+.guard{background:var(--accent2);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.55;color:var(--ink2);word-break:keep-all;margin-top:10px}
+.guard b{color:var(--accent)}
+.note{font-size:13px;color:var(--mute);text-align:center;line-height:1.6;word-break:keep-all}
+
+/* 로딩 */
+#loading{justify-content:center;align-items:center;gap:20px;text-align:center}
+#loading .pwrap{width:120px;animation:bob 1.1s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ink);margin:0 4px;animation:blink 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,100%{opacity:.2}50%{opacity:1}}
+
+/* 결과 */
+#result{padding:0 0 40px}
+.hero{background:var(--ink);color:#fff;padding:30px 22px 26px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+.hero .eyebrow{color:#F5B59F}
+.hero .h1{color:#fff;margin:8px 0 6px;font-size:34px;position:relative;z-index:1}
+.hero .sub{font-size:14.5px;color:rgba(255,255,255,.72);word-break:keep-all;position:relative;z-index:1;max-width:240px}
+.hero .pwrap{position:absolute;right:-22px;bottom:-30px;width:150px;transform:rotate(-8deg)}
+.hero .pm{display:none}
+.score{margin:18px 0 6px;display:flex;align-items:center;gap:12px;position:relative;z-index:1;max-width:240px}
+.score .bar{flex:1;height:8px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden}
+.score .bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.score .n{font-size:13px;font-weight:700;color:rgba(255,255,255,.8);white-space:nowrap}
+.score .n b{color:#fff;font-size:16px}
+.rbody{padding:22px 20px 0;display:flex;flex-direction:column;gap:14px}
+.feel{font-size:15.5px;line-height:1.65;color:var(--ink);word-break:keep-all}
+.feel b{color:var(--accent);font-weight:700}
+.why{background:var(--accent2);border-radius:18px;padding:16px 18px;font-size:14px;line-height:1.6;word-break:keep-all;color:var(--ink2)}
+.why b{color:var(--accent);font-weight:800;display:block;margin-bottom:4px;font-size:12px;letter-spacing:.1em}
+.why strong{color:var(--ink);font-weight:700}
+.sect{font-size:13px;font-weight:800;color:var(--mute);letter-spacing:.08em;margin-top:6px}
+.steps{display:flex;flex-direction:column;gap:8px}
+.step{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.55;word-break:keep-all;color:var(--ink2)}
+.step b{color:var(--ink);font-weight:700}
+.step .n{flex:0 0 24px;width:24px;height:24px;border-radius:8px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.typebox{background:#fff;border:1.5px solid var(--ink);border-radius:20px;padding:18px 18px 16px}
+.typebox .k{font-size:12px;font-weight:800;color:var(--mute);letter-spacing:.08em;margin-bottom:6px}
+.typebox .t{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.3;word-break:keep-all}
+.typebox .d{font-size:13px;color:var(--mute);margin-top:6px;word-break:keep-all}
+.brand{background:var(--card);border:1px dashed var(--potato2);border-radius:18px;padding:15px 17px;font-size:13.5px;line-height:1.6;color:var(--ink2);word-break:keep-all}
+.brand b{color:var(--ink);font-weight:700}
+.brand .ep{display:block;margin-top:6px;font-size:12.5px;color:var(--mute)}
+.consult{background:#fff;border:1.5px solid var(--ink);border-radius:20px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.consult .ck{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.08em}
+.consult .ct{font-size:14px;line-height:1.55;color:var(--ink2);word-break:keep-all}
+.consult input,.consult textarea{width:100%;font-family:inherit;font-size:15px;line-height:1.5;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);resize:none;color:var(--ink)}
+.consult input:focus,.consult textarea:focus{outline:none;border-color:var(--ink)}
+.consult input.err{border-color:var(--accent)}
+.tease{background:#fff;border:1.5px solid var(--ink);border-radius:18px;padding:14px 16px 12px;margin:14px 0 12px;display:flex;flex-direction:column;gap:9px}
+.tease .tl{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--accent);display:flex;align-items:center;gap:6px}.tease .tl em{font-style:normal;background:var(--accent);color:#fff;border-radius:999px;padding:1px 8px;font-size:11px}
+.tease .tr{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:#6b665f;border-top:1px dashed var(--line);padding-top:9px}.tease .tr b{color:var(--ink);font-weight:800;filter:blur(5px);user-select:none;pointer-events:none}
+.tease .tn{font-size:12px;color:#8a847b;text-align:center;margin-top:2px}
+.cmp{display:flex;flex-direction:column;gap:8px}
+.crow{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px 11px;word-break:keep-all}
+.crow .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.crow .ch b{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.crow .cv{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;letter-spacing:.04em}
+.v-ok{border-color:var(--ink)}.v-ok .cv{background:var(--ink);color:#fff}
+.v-so .cv{background:var(--ok2);color:var(--ok)}
+.v-care .cv{background:#FFF1C9;color:#8A5A00}
+.v-no .cv{background:var(--accent2);color:var(--accent)}.v-no{opacity:.82}
+.crow .cl{font-size:13px;line-height:1.55;color:#4a453f;display:flex;gap:8px;margin-top:3px}.crow .cl i{font-style:normal;flex:0 0 auto;font-size:11px;font-weight:800;color:var(--mute);margin-top:3px;letter-spacing:.06em}
+.igwrap{position:relative}.igwrap .at{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:15px;font-weight:700;color:var(--ink);pointer-events:none}.igwrap input{padding-left:30px}
+.consult.done{background:var(--ok2);border-color:var(--ok)}
+.consult.done .ck{color:var(--ok)}
+.btn.busy{opacity:.6;pointer-events:none}
+.consult .cs{font-size:12px;color:var(--mute);text-align:center;line-height:1.5;word-break:keep-all;min-height:0}
+.ctas{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.links{display:flex;gap:18px;justify-content:center;margin-top:6px}
+.links button{font-size:13px;font-weight:600;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.fine{font-size:11.5px;color:var(--mute);text-align:center;line-height:1.6;word-break:keep-all;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ① 인트로 -->
+  <section class="screen on" id="intro">
+    <span class="eyebrow">12월 세안 진단</span>
+    <h1 class="h1">내 겨울 클렌징,<br><em>피부 망치는</em> 중일까?</h1>
+    <p class="lead">세수하고 아무것도 안 바른 채 <b>90초</b>.<br>어디가 당겨요? <b>번호를 선택해주세요.</b></p>
+    <div class="timer"><button id="timerBtn" onclick="timerTap()" class="run"><span class="ring" id="ring"></span><span class="t" id="tnum">1:30</span><span id="tlabel">아무것도 바르지 말고 기다리기</span></button></div>
+    <div class="stage">
+      <svg class="hit" viewBox="-150 20 790 380" xmlns="http://www.w3.org/2000/svg" aria-label="당기는 부위 선택">
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1A1816"/></marker></defs>
+        <image href="img/potato.png" x="0" y="0" width="406" height="413"/>
+        <!-- 히트 영역 (평소엔 안 보임) -->
+        <ellipse class="zone all" data-p="3" cx="200" cy="206" rx="158" ry="196"/>
+        <circle class="zone" data-p="2" cx="172" cy="160" r="27"/>
+        <circle class="zone" data-p="2" cx="284" cy="160" r="27"/>
+        <ellipse class="zone" data-p="1" cx="227" cy="150" rx="30" ry="18"/>
+        <!-- 콜아웃: 선 + 라벨 (라벨도 탭 가능) -->
+        <g class="co" data-p="2">
+          <path class="ln" d="M-32 150 L138 160"/>
+          <rect class="lb" x="-150" y="118" width="118" height="62" rx="31"/><text class="lt" x="-91" y="160">② 볼</text>
+        </g>
+        <g class="co" data-p="1">
+          <path class="ln" d="M436 150 L254 170"/>
+          <rect class="lb" x="436" y="119" width="200" height="62" rx="31"/><text class="lt" x="536" y="161">① 입 주변</text>
+        </g>
+        <g class="co" data-p="3">
+          <path class="ln" d="M436 318 L316 296"/>
+          <rect class="lb" x="436" y="287" width="216" height="62" rx="31"/><text class="lt" x="544" y="329">③ 얼굴 전체</text>
+        </g>
+      </svg>
+      <div class="pm" id="introMood" style="display:none"></div>
+    </div>
+    <div class="picked" id="picked"></div>
+    <button class="none" id="noneBtn" data-p="4">④ 안 당겨요 · 지금 세안이 맞는 편</button>
+    <button class="btn" id="goBtn" disabled>이대로 진단하기</button>
+    <p class="legend">감자 얼굴의 그 자리를 바로 눌러도 돼요</p>
+  </section>
+
+  <!-- ② 부위 세분화 질문 -->
+  <section class="screen" id="subq">
+    <div class="topbar"><button class="back" onclick="show('intro')">←</button><span class="tag" id="sbadge"></span><span style="width:36px"></span></div>
+    <div class="qn">한 가지만 더</div>
+    <h2 class="qtext" id="stext"></h2>
+    <p class="qsub" id="ssub"></p>
+    <div class="qfig"><div id="subpotato"></div></div>
+    <div class="opts" id="sopts"></div>
+  </section>
+
+  <!-- ③ 부위 카드 -->
+  <section class="screen" id="part">
+    <div class="topbar"><button class="back" onclick="show('subq')">←</button><span class="tag" id="ppill">부위 진단</span><span style="width:36px"></span></div>
+    <div class="card">
+      <div id="partpotato"></div>
+      <h2 class="h2" id="ptitle"></h2>
+      <div id="prows"></div>
+      <div class="guard" id="pguard" style="display:none"></div>
+    </div>
+    <div class="tease">
+      <div class="tl"><span class="lock">🔒</span> 아직 안 본 결과 <em>3개</em></div>
+      <div class="tr"><span>내 세안 유형</span><b class="blur">장벽 비상형</b></div>
+      <div class="tr"><span>이 겨울 처방</span><b class="blur">뜨거운 물 끊고 밀크로</b></div>
+      <div class="tr"><span>추천 클렌저 타입</span><b class="blur">밀크 · 크림 클렌저</b></div>
+      <div class="tn">세안 습관 4문항이면 열려요 · 30초</div>
+    </div>
+    <button class="btn" onclick="startQuiz()">가려진 3개 열기 →</button>
+    <button class="btn ghost" onclick="goConsult()">피부고민 1대1 분석</button>
+  </section>
+
+  <!-- 4) 바로 1대1 상담 (부위 카드에서 진입) -->
+  <section class="screen" id="direct">
+    <div class="topbar"><button class="back" onclick="show('part')">←</button><span class="tag" id="dpill">1대1 분석</span><span style="width:36px"></span></div>
+    <div id="directpotato" class="qfig"></div>
+    <h2 class="h2" style="text-align:center">피부고민 1대1 분석</h2>
+    <p class="note" style="margin-top:0">부위 진단 결과는 자동으로 같이 가요.</p>
+    <div id="directSlot"></div>
+    <div class="links" style="margin-top:14px"><button onclick="startQuiz()">4문항 더 보고 유형까지 받기</button></div>
+  </section>
+
+  <!-- ④ 질문 4개 -->
+  <section class="screen" id="quiz">
+    <div class="topbar"><button class="back" id="backBtn" onclick="goBack()">←</button><span class="tag" id="qbadge">1 / 4</span><span style="width:36px"></span></div>
+    <div class="prog"><i id="prog"></i></div>
+    <div class="qn" id="qn">Q1</div>
+    <h2 class="qtext" id="qtext"></h2>
+    <p class="qsub" id="qsub"></p>
+    <div class="qfig"><div id="quizpotato"></div></div>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <!-- ⑤ 로딩 -->
+  <section class="screen" id="loading">
+    <div id="loadpotato"></div>
+    <div class="h2">겨울 세안 습관 분석 중</div>
+    <div class="dots"><span></span><span></span><span></span></div>
+  </section>
+
+  <!-- ⑥ 결과 -->
+  <section class="screen" id="result">
+    <div class="hero">
+      <span class="eyebrow">내 겨울 클렌징 유형</span>
+      <h1 class="h1" id="rname"></h1>
+      <p class="sub" id="rsub"></p>
+      <div class="score"><div class="bar"><i id="rbar"></i></div><div class="n">세안 자극 <b id="rscore">0</b>/10</div></div>
+      <div id="heropotato"></div>
+    </div>
+    <div class="rbody">
+      <div id="rfeel"></div>
+      <div class="why" id="rwhy"></div>
+      <div class="sect">이 겨울 처방 3가지</div>
+      <div class="steps" id="rsteps"></div>
+      <div class="typebox"><div class="k">추천 클렌저 타입</div><div class="t" id="rtype"></div><div class="d" id="rtypedesc"></div></div>
+      <div class="sect" style="margin-top:6px">이 피부에 클렌저별로 보면</div>
+      <div class="cmp" id="rcmp"></div>
+      <div class="guard" id="rguard" style="display:none;margin-top:0"></div>
+      <div id="consultHome">
+      <div class="consult" id="consultBox">
+        <div class="ck">더 디테일한 클렌징 상담을 받고 싶다면</div>
+        <div class="ct">인스타 아이디랑 고민 한 줄만 남겨주세요.<br>진단 결과는 자동으로 같이 가고, 예감이 <b>DM으로</b> 답해드려요.</div>
+        <div class="igwrap"><span class="at">@</span><input id="igid" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="인스타 아이디 (예: yegam_market)" oninput="this.value=this.value.replace(/^@+/,'').replace(/\s/g,'')"></div>
+        <textarea id="worry" rows="2" maxlength="200" placeholder="예) 볼 홍조가 세안할 때마다 심해져요. 지금 폼 쓰는데 뭘로 바꿔야 할지…"></textarea>
+        <button class="btn" id="consultBtn" onclick="consult()">상담 신청하기</button>
+        <div class="cs" id="cshint">보통 1~2일 안에 DM으로 답장드려요</div>
+      </div>
+      <div class="consult done" id="consultDone" style="display:none">
+        <div class="ck">접수됐어요</div>
+        <div class="ct" id="doneText"></div>
+      </div>
+      </div>
+      <div class="links"><button onclick="retry()">다시 하기</button><button onclick="show('intro')">부위부터 다시</button></div>
+      <p class="fine">이 진단은 세안 습관 가이드용이에요. 피부과 치료 중이면 의사 지시가 우선이고, 따가움이 계속되면 사용을 멈추세요.</p>
+    </div>
+  </section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ───────── 설정 (배포 전 채우기) ───────── */
+const ALERT_URL = '';   // 공구 오픈 알림 신청 링크. 비어 있으면 안내 토스트
+const LOG_URL   = '';
+const FORM_URL  = 'https://script.google.com/macros/s/AKfycbx3RH0iy0TfqOR-ju4MckZ1VQrW6RFSg15BRWGJJtTkRbHxLQ-IgLgRVVZZVrOhWLIP/exec';   // 상담 신청 수신 주소 (apps_script_Code.gs 배포 URL). 비어 있으면 안내 토스트
+const IG_USERNAME = '';   // 예감마켓 인스타 아이디 (@ 없이). 오픈 알림 버튼이 DM 창을 열 때 사용   // 결과 로그 수신 주소. 비어 있으면 안 보냄. 내용: {p:부위, s:세분화, t:유형, a:점수}
+
+/* ───────── 감자 이미지 (예감 전달 원본 그대로) + 기분 배지 ───────── */
+const MOOD = { smile:'', sad:'😖', hot:'🥵', dizzy:'😵', calm:'😌', cold:'🥶', think:'🤔' };
+function potatoSVG(mood){
+  const m = MOOD[mood||'smile'] || '';
+  return '<div class="pwrap"><img class="potato" src="img/potato.png" alt="감자">'+(m?'<span class="pm">'+m+'</span>':'')+'</div>';
+}
+function setPotato(id, mood){ document.getElementById(id).innerHTML = potatoSVG(mood); }
+
+/* ───────── 부위 (1편 댓글 번호 1~4) + 세분화 질문 + 카드 ─────────
+   a: 자극 점수 가산 / red: 장벽·홍조 신호 / derm: 피부염 이력(결과에 주의 문구) */
+const PARTS = {
+  1:{ pill:'① 입 주변', mood:'sad', a:3,
+      q:'입 주변 당김,\n언제부터 그래요?', sub:'가장 가까운 것 하나',
+      opts:[
+        { t:'겨울에만 그래요', d:'봄·여름엔 괜찮음', key:'w',
+          title:'입 주변 겨울 당김은<br><em>물 온도</em>부터예요',
+          rows:[['읽는 법','입가는 피지선이 적어서 <b>제일 먼저 마르는 곳</b>이에요. 겨울에만 당기면 뜨거운 물과 히터가 범인일 확률이 높아요.'],
+                ['고칠 습관','뜨거운 물 세안, 세안 뒤 바로 히터 앞'],
+                ['세안법','물은 미지근하게. 저녁 1차는 <b>크림 타입 클렌저</b>로 끝내고, 수건 뒤 3분 안에 보습.']] },
+        { t:'1년 내내 그래요', key:'y', a:1,
+          title:'1년 내내 입 주변이 당기면<br><em>세안이 많아요</em>',
+          rows:[['읽는 법','계절과 상관없이 당기면 습관이에요. <b>폼 하루 2회</b>, 아침 폼, 뽀득함을 깨끗함으로 느끼는 것.'],
+                ['고칠 습관','아침 폼, 저녁 폼 두 번'],
+                ['세안법','아침은 물세안. 저녁은 <b>크림 타입 1차</b>로 끝. 폼은 풀메 한 날만.']] },
+        { t:'입가가 트거나 각질이 벗겨져요', d:'빨갛게 갈라지기도', key:'c', a:1, red:true, derm:true,
+          title:'입가가 트고 벗겨지면<br>세안 자극을 <em>0으로</em>',
+          rows:[['읽는 법','건조를 넘어 <b>구순염·과건조 단계</b>예요. 이 상태에서 폼이나 스크럽은 상처에 비누칠이에요.'],
+                ['고칠 습관','입가까지 폼 문지르기, 침 바르기, 각질 뜯기'],
+                ['세안법','<b>미지근한 물 + 크림 타입 1차만</b>. 입가는 손가락 끝으로만. 세안 직후 바셀린 얇게. 2주 넘게 안 나으면 피부과.']],
+          guard:'<b>참고</b> 갈라짐·진물이 있으면 클렌저보다 피부과가 먼저예요. 새 제품은 턱선에 하루 패치 뒤 쓰세요.' },
+      ]},
+  2:{ pill:'② 양쪽 볼', mood:'hot', a:2, red:true,
+      q:'볼이 따가운데,\n혹시 이런 적 있어요?', sub:'해당되는 것 하나',
+      opts:[
+        { t:'주사피부염이나 접촉성 피부염을 앓은 적 있어요', key:'d', a:1, derm:true,
+          title:'피부염 이력이 있는 볼은<br><em>자극 0 세안</em>이 먼저예요',
+          rows:[['읽는 법','볼은 가장 얇은 부위라 한 번 예민해진 피부는 <b>세안 자극에 제일 먼저 반응</b>해요. 따가움은 건조가 아니라 염증 신호일 수 있어요.'],
+                ['고칠 습관','문지르기, 뜨거운 물, 클렌징워터·패드, 향 있는 클렌저'],
+                ['세안법','미지근한 물, <b>마른 손 롤링만</b>, 헹굼은 손으로 끼얹듯. 시트·해면보다 손. 무향·저자극 크림 타입.']],
+          guard:'<b>참고</b> 피부과 치료 중이면 의사 지시가 우선이에요. 어떤 클렌저든 <b>턱선 패치 하루</b> 뒤 쓰세요.' },
+        { t:'겨울에만 그래요', d:'히터 켜면 더', key:'w',
+          title:'겨울에만 볼이 따가우면<br>장벽이 <em>계절을 타는</em> 거예요',
+          rows:[['읽는 법','겨울 건조·히터로 <b>장벽이 얇아진 상태</b>. 이때 폼으로 뽀득 씻으면 각질 → 홍조 → 더 씻음 순환이 시작돼요.'],
+                ['고칠 습관','폼 하루 2회, 센 수압, 각질 제거'],
+                ['세안법','12~2월만이라도 <b>크림 타입 1차로 끝</b>. 헹굴 땐 수압 약하게, 물에 적신 순면 시트로 걷어내기.']] },
+        { t:'레이저·필링 뒤 / 화장품 바꾼 뒤부터', key:'t', a:1, red:true,
+          title:'시술이나 새 제품 뒤 따가움은<br><em>일시적 손상</em>이에요',
+          rows:[['읽는 법','장벽이 <b>회복 중</b>인 상태예요. 지금 세안이 자극적이면 회복이 늦어지고, 순하면 2~4주 안에 돌아와요.'],
+                ['고칠 습관','회복 중 폼·스크럽·클렌징워터, 새 제품 여러 개 동시에'],
+                ['세안법','<b>크림 타입 1차만</b>, 2차 없이. 새로 추가한 화장품은 하나씩만. 피부과 시술이면 원장 지시 우선.']] },
+      ]},
+  3:{ pill:'③ 얼굴 전체', mood:'dizzy', a:3,
+      q:'얼굴 전체 당김,\n세안 직후 느낌은?', sub:'수건 대고 바로',
+      opts:[
+        { t:'뽀득뽀득, 당기는데 깨끗한 느낌', key:'s',
+          title:'뽀득함은 깨끗함이 아니라<br><em>깎인 느낌</em>이에요',
+          rows:[['읽는 법','뽀득 = 유분이 <b>하나도 안 남았다</b>는 뜻. 겨울엔 그 유분이 장벽이라 매번 깎이는 중이에요.'],
+                ['고칠 습관','폼·비누 하루 2회, 뽀득할 때까지 헹구기'],
+                ['세안법','아침 물세안. 저녁은 영상 순서 그대로: <b>씻기 전에 크림 타입 먼저</b>, 물 묻혀 한 번 더, 헹구면 끝.']] },
+        { t:'뻣뻣하고 각질이 하얗게 일어나요', key:'f', a:1, red:true,
+          title:'각질이 하얗게 일어나면<br>이미 <em>장벽이 뜯긴</em> 거예요',
+          rows:[['읽는 법','건조가 쌓여 <b>각질층이 들뜬 상태</b>. 각질 제거는 반대로 더 뜯는 거예요. 덜 씻어야 각질이 가라앉아요.'],
+                ['고칠 습관','각질 제거, 스크럽, 폼 2회, 뜨거운 물'],
+                ['세안법','한 달만 <b>크림 타입 1차만</b>. 문지르지 말고 롤링, 수압 약하게. 각질은 보습이 아니라 세안을 줄여야 사라져요.']] },
+        { t:'당기다가 30분 뒤엔 번들거려요', d:'T존 기름', key:'o', a:1,
+          title:'당겼다 번들거리면<br><em>속건조 반동</em>이에요',
+          rows:[['읽는 법','세안이 유분을 다 걷어내니 피부가 <b>급하게 기름을 더 만드는</b> 거예요. 지성이 아니라 과세정 반동.'],
+                ['고칠 습관','번들거림 잡으려고 폼 추가, 클렌징워터로 한 번 더'],
+                ['세안법','저녁 <b>크림 타입 1차</b>로 끝. 번들거림은 1~2주 뒤 줄어요. 폼은 풀메 한 날만.']] },
+      ]},
+  4:{ pill:'④ 안 당겨요', mood:'calm', a:0,
+      q:'안 당기는 편이면,\n세안 뒤 피부는 어때요?', sub:'가장 가까운 것 하나',
+      opts:[
+        { t:'편안해요, 별 느낌 없음', key:'e',
+          title:'안 당기면<br>지금 세안이 <em>맞아요</em>',
+          rows:[['읽는 법','세안 뒤 90초가 편하면 <b>장벽이 제 역할</b>을 하고 있는 거예요.'],
+                ['고칠 습관','없어요. 바꾸지 마세요'],
+                ['세안법','12~1월만 폼 횟수를 하루 1회로. 히터 켠 날은 세안 뒤 3분 안에 보습.']] },
+        { t:'번들거림이 남아서 한 번 더 씻고 싶어요', key:'g', b:1,
+          title:'안 당기는데 번들거리면<br><em>세정 방식</em> 문제예요',
+          rows:[['읽는 법','당김이 없으니 장벽은 괜찮아요. 번들거림은 <b>1차 클렌저가 유화가 덜 된 것</b>, 제형 문제예요.'],
+                ['고칠 습관','미끌거린다고 폼으로 2차'],
+                ['세안법','1차 뒤 <b>물 묻혀 한 번 더 롤링</b>해서 하얗게 풀린 뒤 헹구기. 그래도 남으면 물에 적신 시트로 걷어내기.']] },
+        { t:'가끔 좁쌀·트러블이 올라와요', key:'t', a:1,
+          title:'안 당기는데 좁쌀이면<br><em>잔여물</em>을 보세요',
+          rows:[['읽는 법','자극은 낮은데 트러블이 있으면 <b>선크림·쿠션 잔여물</b>이거나 오일 베이스 클렌저가 안 맞는 경우예요.'],
+                ['고칠 습관','오일·밤 쓰면서 유화 대충, 선크림 바른 날 물세안'],
+                ['세안법','선크림 바른 날은 꼭 1차 클렌저. 오일 쓰면 <b>유화를 충분히</b>, 아니면 밀크로 교체. 2차는 코 옆만 시트로.']] },
+      ]},
+};
+
+/* ───────── 질문 4개 (a 자극 / b 세정 / 플래그) ───────── */
+const QUESTIONS = [
+ { q:"저녁 세안,\n지금 쓰는 건?", sub:"첫 단계에 손이 가는 것 하나", mood:'think', opts:[
+   { t:"폼 · 비누 하나로 끝", a:2 },
+   { t:"클렌징워터 · 패드 → 폼", a:2 },
+   { t:"오일 · 밤 → 폼", a:1, oil:true },
+   { t:"밀크 · 크림 타입", d:"이미 쓰고 있어요", a:0 },
+ ]},
+ { q:"요즘 세안할 때\n물 온도는?", sub:"손이 아니라 얼굴에 닿는 물 기준", mood:'cold', opts:[
+   { t:"뜨거워야 씻기는 느낌", a:3 },
+   { t:"따뜻하게", a:1 },
+   { t:"미지근하게", a:0 },
+   { t:"찬물", a:1 },
+ ]},
+ { q:"평소 메이크업은?", sub:"지울 게 얼마나 되는지", mood:'smile', opts:[
+   { t:"풀메 + 워터프루프 마스카라", b:3 },
+   { t:"선크림 + 쿠션 · 틴트", b:2 },
+   { t:"선크림만", b:1 },
+   { t:"거의 안 해요", b:0 },
+ ]},
+ { q:"11월 들어 피부가\n어떻게 바뀌었나요?", sub:"가장 가까운 것 하나", mood:'sad', opts:[
+   { t:"각질 · 당김이 늘었다", a:2 },
+   { t:"뺨 · 코 옆이 붉어지고 따갑다", d:"히터 켜면 더", a:2, red:true },
+   { t:"좁쌀 · 트러블이 올라온다", a:1 },
+   { t:"별 차이 없다", a:0 },
+ ]},
+];
+
+/* ───────── 결과 유형 5개 ───────── */
+const TYPES = {
+  A:{ name:'과세정형', sub:'씻을수록 건조해지는 사람', mood:'sad',
+      feel:'당김을 "깨끗하다"로 느끼고 있어요. 폼 아침저녁에 따뜻한 물이면 겨울 피부가 <b>하루 두 번 깎여요</b>. 크림을 바꿔도 계속 당기는 이유가 여기 있어요.',
+      why:'세안이 유분을 다 걷어내서 수분크림이 잡아줄 막이 없어요. 바를 걸 바꿀 게 아니라 <strong>뺏기는 걸 막아야</strong> 해요.',
+      steps:['아침은 <b>물세안</b>만','저녁은 <b>밀크·크림 타입 1차</b>로 끝. 선크림·쿠션 정도는 이걸로 지워져요','물은 <b>미지근하게</b>, 마른 손에 로션 바르듯 롤링'],
+      type:'밀크 · 크림 클렌저', typedesc:'거품 없이 녹여서 지우는 타입. 폼은 풀메 한 날만.', brand:true, brandnote:'' },
+  B:{ name:'샤베트 오일형', sub:'겨울 화장실에서 안 녹는 오일·밤', mood:'cold',
+      feel:'추운 화장실에서 밤이 굳고, 오일은 눈에 들어가 시리고, 유화가 안 되면 미끌거려서 <b>폼으로 또 씻게</b> 돼요. 그래서 2차 세안이 습관이 되고, 결과는 과세정이에요.',
+      why:'오일·밤은 유화가 생명인데 <strong>겨울 수온·실온에서 유화가 잘 안 돼요</strong>. 온도 영향을 안 받는 제형으로 바꾸면 2차가 빠져요.',
+      steps:['오일·밤을 계속 쓸 거면 <b>욕실 밖에서 손에 녹인 뒤</b>','아니면 <b>밀크·크림 타입</b>으로 교체. 추운 화장실에서도 바로 롤링돼요','선크림만 바른 날은 <b>2차 생략</b>해보기'],
+      type:'밀크 · 크림 클렌저', typedesc:'온도 영향 없음. 눈 시림 없이 유화.', brand:true, brandnote:'오일에서 넘어온 리뷰가 36건 있어요.' },
+  C:{ name:'장벽 비상형', sub:'홍조 · 각질 · 히터 따가움', mood:'hot',
+      feel:'뺨이 붉고 세안 중에 따가워요. 11월부터 각질이 일어나고 <b>뭘 발라도 흡수가 안 돼요</b>. 건조 → 장벽 손상 → 각질 → 더 씻음. 이 순환 안에 있어요.',
+      why:'지금 필요한 건 각질 제거가 아니라 <strong>세안 자극을 0에 가깝게</strong> 만드는 거예요. 한 달만 덜 씻으면 각질은 따라와요.',
+      steps:['폼 · 스크럽 · 클렌징워터 <b>중단</b>','미지근한 물 + <b>밀크 1차만</b>. 문지르지 말고 롤링','헹굴 때 수압 약하게, <b>순면 시트로 걷어내기</b> (물 헹굼 횟수 줄이기)'],
+      type:'밀크 · 크림 클렌저 + 순면 시트', typedesc:'문지르지 않고 걷어내는 조합.', brand:true, brandnote:'홍조·민감 피부 리뷰가 175건 있어요. 피부과 세안실에서 쓰는 이유도 2편에서.' },
+  D:{ name:'세정력 필요형', sub:'풀메 · 워터프루프, 솔직히 밀크 하나로는 안 돼요', mood:'think',
+      feel:'풀메에 워터프루프면 순한 클렌저는 답답해요. 번들거림이 싫어서 <b>폼을 두 번</b> 쓰게 되죠. 지울 게 많은데 겨울이라 피부는 약해졌어요.',
+      why:'세정력과 자극을 둘 다 잡으려면 <strong>1차 · 2차를 나눠야</strong> 해요. 한 제품으로 다 하려다 둘 다 놓쳐요.',
+      steps:['1차는 <b>오일 또는 밀크</b>로 메이크업 녹이기','2차는 폼 대신 <b>저자극 젤</b>','아침은 <b>물세안</b>으로 하루 세정 횟수 자체를 줄이기'],
+      type:'1차 오일 · 밀크 + 2차 젤', typedesc:'겨울엔 폼 대신 젤로 2차.', brand:false, brandnote:'밀크를 1차로 쓰실 거면 3편(크림 1차 + 시트 2차)이 도움될 거예요.' },
+  E:{ name:'균형형', sub:'지금 하는 대로 하세요', mood:'calm',
+      feel:'미지근한 물, 당김 없음, 겨울에도 큰 변화 없음. <b>지금 세안이 피부에 맞아요</b>. 이 유형이 클렌저를 바꾸면 오히려 적응 비용이 들어요.',
+      why:'잘 되고 있는 루틴은 <strong>건드리지 않는 게</strong> 제일 좋은 처방이에요.',
+      steps:['<b>바꾸지 말 것</b>','12~1월만 폼 횟수 <b>하루 1회</b>로','히터 켠 날은 세안 뒤 <b>3분 안에 보습</b>'],
+      type:'지금 쓰는 것 그대로', typedesc:'겨울 한정으로 횟수만 줄이기.', brand:false, brandnote:'' },
+};
+/* 유형별 클렌저 장단점: v = ok(추천) / so(괜찮음) / care(주의) / no(비추) */
+const CMP = {
+  A:[
+    {n:'오일 · 밤',v:'care',p:'세정력 좋고 유분이 남아 당김은 덜해요.',m:'유화 뒤 "미끌거려서" 폼으로 또 씻으면 결국 지금이랑 같아요. 2차를 생략할 수 있을 때만.'},
+    {n:'폼 클렌저',v:'no',p:'개운하고 빨라요.',m:'지금 당김의 원인. 겨울엔 피지막까지 걷어내서 크림을 바꿔도 계속 당겨요. 풀메 한 날만.'},
+    {n:'클렌징 워터',v:'no',p:'씻는 수고가 없어요.',m:'솜 마찰 + 계면활성제가 남아서 결국 헹궈야 해요. 건조한 피부엔 가장 안 맞는 조합.'},
+    {n:'밀크 · 크림',v:'ok',p:'유분을 안 뺏겨요. 선크림·쿠션은 이걸로 끝나요.',m:'풀메·워터프루프는 약해요. 거품 없는 느낌에 1주일 정도 적응이 필요해요.'},
+  ],
+  B:[
+    {n:'오일 · 밤',v:'care',p:'세정력은 제일 좋아요.',m:'겨울 화장실에서 굳고, 눈에 들어가면 시리고, 유화 실패하면 2차가 필수. 쓰려면 욕실 밖에서 미리 녹여서.'},
+    {n:'폼 클렌저',v:'care',p:'오일 뒤 2차로 쓰면 미끌거림은 잡혀요.',m:'그 2차가 매일이면 과세정이에요. 겨울엔 2차를 젤로 바꾸거나 빼야 해요.'},
+    {n:'클렌징 워터',v:'care',p:'온도 영향이 없어요.',m:'솜 마찰이 있고, 오일보다 세정력이 약해서 결국 폼이 따라붙어요. 급할 때만.'},
+    {n:'밀크 · 크림',v:'ok',p:'온도 영향 없이 바로 롤링돼요. 눈 시림이 없어요.',m:'워터프루프 마스카라는 못 지워요. 그날만 포인트 리무버를 더하세요.'},
+  ],
+  C:[
+    {n:'오일 · 밤',v:'care',p:'자극 자체는 낮은 편이에요.',m:'유화하려고 오래 문지르는 그 마찰이 지금 피부엔 커요. 2차까지 하면 두 번 자극.'},
+    {n:'폼 클렌저',v:'no',p:'없어요, 지금은.',m:'따가움·홍조·각질 셋 다 세정 자극에서 와요. 한 달만 끊어보면 알아요.'},
+    {n:'클렌징 워터',v:'no',p:'간편해요.',m:'솜으로 문지르는 방식이라 홍조 피부엔 제일 안 맞아요. 성분이 순해도 마찰이 문제.'},
+    {n:'밀크 · 크림',v:'ok',p:'문지르지 않고 녹여서 걷어내요. 순면 시트와 같이 쓰면 헹굼 횟수도 줄어요.',m:'세정력은 약해요. 지금은 풀메 자체를 피하는 게 맞아요.'},
+  ],
+  D:[
+    {n:'오일 · 밤',v:'ok',p:'풀메·워터프루프 1차로는 제일 확실해요.',m:'유화를 꼼꼼히 해야 잔여감이 없고, 눈에 들어가면 시려요. 겨울엔 미리 녹여서.'},
+    {n:'폼 클렌저',v:'care',p:'2차로 쓰면 개운해요.',m:'겨울에 매일 2차 폼은 과해요. 2차는 저자극 젤로 바꾸면 세정은 유지되고 당김만 빠져요.'},
+    {n:'클렌징 워터',v:'care',p:'가볍게 바른 날은 이걸로 끝낼 수 있어요.',m:'풀메엔 솜을 여러 장 쓰게 되고 그게 다 마찰이에요. 보조로만.'},
+    {n:'밀크 · 크림',v:'so',p:'1차로 쓸 수 있고 자극이 제일 낮아요.',m:'워터프루프 마스카라는 못 지워요. 포인트 리무버를 같이 두세요.'},
+  ],
+  E:[
+    {n:'오일 · 밤',v:'so',p:'지금 쓰고 있다면 그대로.',m:'겨울에 굳으면 욕실 밖에서 손에 녹인 뒤 쓰세요. 유화 뒤 2차는 폼 말고 미지근한 물로도 충분해요.'},
+    {n:'폼 클렌저',v:'so',p:'지금 피부엔 맞아요.',m:'12~1월만 하루 1회로. 히터 켠 날 당기면 그날만 쉬어요.'},
+    {n:'클렌징 워터',v:'so',p:'가볍게 바른 날 편해요.',m:'반드시 물로 헹구세요. 솜은 세게 문지르지 말고 얹어서 녹이듯.'},
+    {n:'밀크 · 크림',v:'so',p:'겨울에 당기기 시작하면 바로 넘어갈 수 있는 옵션이에요.',m:'지금 굳이 바꿀 이유는 없어요. 바꾸면 적응 비용만 들어요.'},
+  ],
+};
+const VLABEL = {ok:'추천', so:'괜찮음', care:'조건부', no:'지금은 X'};
+const DERM_GUARD = '<b>피부염 이력이 있어요.</b> 위 처방보다 피부과 지시가 우선이고, 시트·해면 대신 손으로만 헹구세요. 어떤 클렌저든 턱선에 하루 패치 뒤 쓰세요.';
+
+/* ───────── 상태 ───────── */
+let part = 0, sub = -1, answers = [];
+const $ = id => document.getElementById(id);
+function setUrl(q){ try{ history.replaceState(null,'',q); }catch(e){} }
+const show = id => { document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on')); $(id).classList.add('on'); window.scrollTo(0,0); };
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
+setPotato('loadpotato','think');
+
+/* ───────── 90초 타이머: 랜딩 즉시 역산 시작, 칩을 누르면 다시 90초 ───────── */
+let tLeft = 90, tId = null;
+function tFmt(n){ return Math.floor(n/60)+':'+String(n%60).padStart(2,'0'); }
+function timerStart(){
+  if(tId) clearInterval(tId);
+  const b = $('timerBtn');
+  tLeft = 90; b.className='run'; $('tlabel').textContent='아무것도 바르지 말고 기다리기'; $('tnum').textContent=tFmt(tLeft); $('ring').style.setProperty('--deg','0deg');
+  tId = setInterval(()=>{
+    tLeft--; $('tnum').textContent=tFmt(Math.max(tLeft,0)); $('ring').style.setProperty('--deg', ((90-tLeft)/90*360)+'deg');
+    if(tLeft<=0){ clearInterval(tId); tId=null; b.className='done'; $('tnum').textContent='0:00'; $('tlabel').textContent='이제 어디가 당겨요? 눌러보세요'; try{ navigator.vibrate && navigator.vibrate([120,80,120]); }catch(e){} }
+  }, 1000);
+}
+function timerTap(){ timerStart(); }
+timerStart();
+
+/* ───────── 인트로: 부위 선택 → 세분화 질문 ───────── */
+function selectPart(p, silent){
+  part = p; sub = -1;
+  document.querySelectorAll('.zone').forEach(z=>z.classList.toggle('sel', +z.dataset.p===p));
+  document.querySelectorAll('.co').forEach(c=>c.classList.toggle('sel', +c.dataset.p===p));
+  $('noneBtn').classList.toggle('sel', p===4);
+  const im=$('introMood'); im.textContent=MOOD[PARTS[p].mood]||''; im.style.display=im.textContent?'flex':'none'; im.style.animation='none'; void im.offsetWidth; im.style.animation='';
+  $('picked').textContent = PARTS[p].pill + ' 선택됨';
+  $('goBtn').disabled = false;
+  if(!silent) setTimeout(()=>openSub(), 550);
+}
+document.querySelectorAll('.zone, .co').forEach(z=>z.addEventListener('click', e=>{ e.stopPropagation(); selectPart(+z.dataset.p); }));
+$('noneBtn').addEventListener('click', ()=>selectPart(4));
+$('goBtn').addEventListener('click', ()=>{ if(part) openSub(); });
+
+function openSub(){
+  const d = PARTS[part];
+  $('sbadge').textContent = d.pill;
+  $('stext').textContent = d.q;
+  $('ssub').textContent = d.sub || '';
+  setPotato('subpotato', d.mood);
+  const box = $('sopts'); box.innerHTML='';
+  d.opts.forEach((o,idx)=>{
+    const b = document.createElement('button');
+    b.className='opt';
+    b.innerHTML = '<i>'+String.fromCharCode(65+idx)+'</i><span>'+o.t+(o.d ? '<small>'+o.d+'</small>' : '')+'</span>';
+    b.onclick = ()=>{ sub = idx; openPart(); };
+    box.appendChild(b);
+  });
+  setUrl('?p='+part);
+  show('subq');
+}
+
+function openPart(){
+  const d = PARTS[part], o = d.opts[sub];
+  $('ppill').textContent = d.pill + ' · ' + String.fromCharCode(65+sub);
+  $('ptitle').innerHTML = o.title;
+  setPotato('partpotato', d.mood);
+  $('prows').innerHTML = o.rows.map((r,i)=>'<div class="kv"><div class="k'+(i===2?' hot':'')+'">'+r[0]+'</div><div class="v">'+r[1]+'</div></div>').join('');
+  const g = $('pguard'); if(o.guard){ g.style.display=''; g.innerHTML=o.guard; } else g.style.display='none';
+  setUrl('?p='+part+'&s='+sub);
+  log({p:part, s:sub});
+  show('part');
+}
+
+/* ───────── 질문 4개 ───────── */
+function startQuiz(){ answers=[]; renderQ(); show('quiz'); }
+function renderQ(){
+  const i = answers.length, q = QUESTIONS[i];
+  $('qbadge').textContent = (i+1)+' / '+QUESTIONS.length;
+  $('qn').textContent = 'Q'+(i+1);
+  $('prog').style.width = ((i+1)/QUESTIONS.length*100)+'%';
+  $('qtext').textContent = q.q;
+  $('qsub').textContent = q.sub || '';
+  setPotato('quizpotato', q.mood);
+  const box = $('opts'); box.innerHTML='';
+  q.opts.forEach((o,idx)=>{
+    const b = document.createElement('button');
+    b.className='opt';
+    b.innerHTML = '<i>'+String.fromCharCode(65+idx)+'</i><span>'+o.t+(o.d ? '<small>'+o.d+'</small>' : '')+'</span>';
+    b.onclick = ()=>pick(idx);
+    box.appendChild(b);
+  });
+}
+function pick(idx){
+  answers.push(idx);
+  if(answers.length < QUESTIONS.length) renderQ();
+  else { show('loading'); setTimeout(()=>{ const r=compute(); renderResult(r); setUrl('?p='+part+'&s='+sub+'&a='+answers.join('')); log({p:part,s:sub,t:r.type,a:r.a}); show('result'); }, 1400); }
+}
+function goBack(){ if(answers.length){ answers.pop(); renderQ(); } else show('part'); }
+function retry(){ setUrl('?p='+part+'&s='+sub); answers=[]; renderQ(); show('quiz'); }
+
+/* ───────── 채점 ───────── */
+function compute(){
+  const pd = PARTS[part] || PARTS[4], so = (pd.opts[sub] || {});
+  let a = pd.a + (so.a||0), b = so.b||0, oil = false, red = !!(pd.red || so.red), derm = !!so.derm;
+  answers.forEach((ai,i)=>{ const o = QUESTIONS[i].opts[ai]; a += o.a||0; b += o.b||0; if(o.oil) oil=true; if(o.red) red=true; });
+  a = Math.min(a, 10);
+  // 판정 순서: 균형(자극 2 이하) → 세정력 필요(풀메) → 샤베트 오일 → 장벽 비상(붉어짐·볼 + 자극 4 이상) → 과세정
+  let type;
+  if(a <= 2) type='E';
+  else if(b >= 3) type='D';
+  else if(oil) type='B';
+  else if(red && a >= 4) type='C';
+  else type='A';
+  return { type, a, b, oil, red, derm };
+}
+
+/* ───────── 결과 렌더 ───────── */
+function renderResult(r){
+  lastResult = r; $('consultHome').append($('consultBox'), $('consultDone')); $('worry').value=''; $('igid').value=''; $('consultBox').style.display=''; $('consultDone').style.display='none';
+  const t = TYPES[r.type];
+  $('rname').textContent = t.name;
+  $('rsub').textContent = t.sub;
+  setPotato('heropotato', t.mood);
+  $('rscore').textContent = r.a;
+  $('rbar').style.width='0'; requestAnimationFrame(()=>requestAnimationFrame(()=>{ $('rbar').style.width = (r.a*10)+'%'; }));
+  $('rfeel').innerHTML = '<p class="feel">'+t.feel+'</p>';
+  $('rwhy').innerHTML = '<b>왜냐면</b>'+t.why;
+  $('rsteps').innerHTML = t.steps.map((s,i)=>'<div class="step"><span class="n">'+(i+1)+'</span><div>'+s+'</div></div>').join('');
+  $('rtype').textContent = t.type;
+  $('rtypedesc').textContent = t.typedesc;
+  $('rcmp').innerHTML = (CMP[r.type]||[]).map(c=>'<div class="crow v-'+c.v+'"><div class="ch"><b>'+c.n+'</b><span class="cv">'+VLABEL[c.v]+'</span></div><div class="cl"><i>장점</i>'+c.p+'</div><div class="cl"><i>단점</i>'+c.m+'</div></div>').join('');
+  const g = $('rguard'); if(r.derm){ g.style.display=''; g.innerHTML = DERM_GUARD; } else g.style.display='none';
+}
+
+/* ───────── 상담 신청: 아이디 + 고민 + 결과 → 시트 (Apps Script) ───────── */
+let lastResult = null;
+function consult(){
+  const id = ($('igid').value||'').trim().replace(/^@/,'');
+  const worry = ($('worry').value||'').trim();
+  if(!id){ $('igid').classList.add('err'); $('igid').focus(); toast('인스타 아이디를 적어주세요'); return; }
+  $('igid').classList.remove('err');
+  if(!FORM_URL){ toast('상담 접수 주소가 아직 연결 전이에요'); return; }
+  const pd = PARTS[part] || {pill:'',opts:[]}, so = pd.opts[sub] || {};
+  const r = lastResult;
+  const payload = { kind:'consult', ig:id, worry, type: r ? TYPES[r.type].name : '(부위만·1대1 직행)', code: r ? r.type : '', score: r ? r.a : '', part:pd.pill, sub:so.t||'', derm:(r ? r.derm : so.derm)?1:0, url:location.href, ua:navigator.userAgent.slice(0,80) };
+  const btn = $('consultBtn'); btn.classList.add('busy'); btn.textContent='보내는 중…';
+  fetch(FORM_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload) })
+    .then(()=>{ $('consultBox').style.display='none'; const d=$('consultDone'); d.style.display=''; $('doneText').innerHTML='<b>@'+id.replace(/[<>&]/g,'')+'</b>로 예감이 DM 드릴게요. 보통 1~2일 안에요.<br>DM 요청함에 들어갈 수 있으니 한 번 확인해주세요.'; toast('접수 완료'); })
+    .catch(()=>{ toast('전송이 안 됐어요. 잠시 뒤 다시 눌러주세요'); })
+    .finally(()=>{ btn.classList.remove('busy'); btn.textContent='상담 신청하기'; });
+}
+
+/* ───────── 알림 · 공유 · 로그 ───────── */
+function alertClick(){
+  if(ALERT_URL){ location.href = ALERT_URL; return false; }
+  if(IG_USERNAME){ location.href='https://ig.me/m/'+IG_USERNAME; return false; }
+  toast('오픈 알림은 인스타 댓글에 "알림" 남겨주세요'); return false;
+}
+function share(){
+  const url = location.href;
+  if(navigator.share) navigator.share({ title:'내 겨울 클렌징 유형', text:'세수하고 90초, 어디가 당겨요? 내 겨울 클렌징 유형 보기', url }).catch(()=>{});
+  else navigator.clipboard.writeText(url).then(()=>toast('링크가 복사됐어요'));
+}
+function goConsult(){
+  lastResult = null;
+  $('directpotato').innerHTML = potatoSVG((PARTS[part]||{}).mood||'think');
+  $('directSlot').append($('consultBox'), $('consultDone'));
+  $('worry').value=''; $('igid').value=''; $('consultBox').style.display=''; $('consultDone').style.display='none';
+  show('direct'); log({p:part,s:sub,t:'',a:'',c:0});
+}
+function sharePart(){
+  const url = location.origin + location.pathname;
+  if(navigator.share) navigator.share({ title:'내 겨울 클렌징, 피부 망치는 중일까?', text:'세수하고 90초, 어디가 당겨요? 감자 얼굴 누르면 바로 나와요', url }).catch(()=>{});
+  else navigator.clipboard.writeText(url).then(()=>toast('링크가 복사됐어요'));
+}
+function log(data){
+  const u = LOG_URL || FORM_URL; if(!u) return;
+  try{ navigator.sendBeacon(u, new Blob([JSON.stringify(Object.assign({kind:'log'},data))],{type:'text/plain;charset=utf-8'})); }catch(e){}
+}
+
+/* ───────── URL 복원 (?p=1~4 미리 선택 / ?p=2&s=0 카드 / ?p=2&s=0&a=0123 결과) ───────── */
+(function(){
+  const sp = new URLSearchParams(location.search);
+  const p = +sp.get('p'), s = sp.get('s'), a = sp.get('a');
+  if(!(p>=1 && p<=4)) return;
+  const si = s===null ? -1 : +s;
+  const okS = si>=0 && si<PARTS[p].opts.length;
+  if(okS && a && /^[0-3]{4}$/.test(a)){ part=p; sub=si; answers=a.split('').map(Number); renderResult(compute()); show('result'); }
+  else if(okS){ part=p; sub=si; openPart(); }
+  else { selectPart(p, true); $('picked').textContent = PARTS[p].pill + ' 미리 선택됨 · 다른 곳이면 눌러서 바꾸세요'; }
+})();
+</script>
+</body>
+</html>
